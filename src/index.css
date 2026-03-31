@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Silkscreen&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "Share Tech Mono", monospace;
+  --font-pixel: "Silkscreen", monospace;
+}
+
+body {
+  background-color: #020202;
+  color: #0ff;
+  font-family: "Share Tech Mono", monospace;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.2) 50%,
+    rgba(0,0,0,0.2)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0, 255, 255, 0.02);
+  z-index: 49;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.9; }
+  50% { opacity: 1; }
+  100% { opacity: 0.9; }
+}
+
+.glitch-text {
+  position: relative;
+  color: #0ff;
+  text-shadow: 2px 0 #f0f, -2px 0 #0ff;
+  animation: glitch-skew 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #020202;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #f0f;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #0ff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(12px, 9999px, 59px, 0); }
+  5% { clip: rect(65px, 9999px, 11px, 0); }
+  10% { clip: rect(43px, 9999px, 88px, 0); }
+  15% { clip: rect(98px, 9999px, 21px, 0); }
+  20% { clip: rect(34px, 9999px, 76px, 0); }
+  25% { clip: rect(12px, 9999px, 59px, 0); }
+  30% { clip: rect(65px, 9999px, 11px, 0); }
+  35% { clip: rect(43px, 9999px, 88px, 0); }
+  40% { clip: rect(98px, 9999px, 21px, 0); }
+  45% { clip: rect(34px, 9999px, 76px, 0); }
+  50% { clip: rect(12px, 9999px, 59px, 0); }
+  55% { clip: rect(65px, 9999px, 11px, 0); }
+  60% { clip: rect(43px, 9999px, 88px, 0); }
+  65% { clip: rect(98px, 9999px, 21px, 0); }
+  70% { clip: rect(34px, 9999px, 76px, 0); }
+  75% { clip: rect(12px, 9999px, 59px, 0); }
+  80% { clip: rect(65px, 9999px, 11px, 0); }
+  85% { clip: rect(43px, 9999px, 88px, 0); }
+  90% { clip: rect(98px, 9999px, 21px, 0); }
+  95% { clip: rect(34px, 9999px, 76px, 0); }
+  100% { clip: rect(12px, 9999px, 59px, 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  5% { clip: rect(10px, 9999px, 50px, 0); }
+  10% { clip: rect(120px, 9999px, 140px, 0); }
+  15% { clip: rect(40px, 9999px, 80px, 0); }
+  20% { clip: rect(80px, 9999px, 110px, 0); }
+  25% { clip: rect(65px, 9999px, 100px, 0); }
+  30% { clip: rect(10px, 9999px, 50px, 0); }
+  35% { clip: rect(120px, 9999px, 140px, 0); }
+  40% { clip: rect(40px, 9999px, 80px, 0); }
+  45% { clip: rect(80px, 9999px, 110px, 0); }
+  50% { clip: rect(65px, 9999px, 100px, 0); }
+  55% { clip: rect(10px, 9999px, 50px, 0); }
+  60% { clip: rect(120px, 9999px, 140px, 0); }
+  65% { clip: rect(40px, 9999px, 80px, 0); }
+  70% { clip: rect(80px, 9999px, 110px, 0); }
+  75% { clip: rect(65px, 9999px, 100px, 0); }
+  80% { clip: rect(10px, 9999px, 50px, 0); }
+  85% { clip: rect(120px, 9999px, 140px, 0); }
+  90% { clip: rect(40px, 9999px, 80px, 0); }
+  95% { clip: rect(80px, 9999px, 110px, 0); }
+  100% { clip: rect(65px, 9999px, 100px, 0); }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  10% { transform: skew(-2deg); }
+  20% { transform: skew(2deg); }
+  30% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  gap: 1px;
+  background-color: rgba(0, 255, 255, 0.05);
+  border: 2px solid #0ff;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), inset 0 0 15px rgba(0, 255, 255, 0.2);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 400px;
+}
+
+.snake-segment {
+  background-color: #f0f;
+  box-shadow: 0 0 8px #f0f;
+}
+
+.snake-head {
+  background-color: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 20px #f0f;
+}
+
+.food-item {
+  background-color: #0ff;
+  box-shadow: 0 0 10px #0ff;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(0.8); opacity: 0.8; }
+  to { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+.glitch-text-fuchsia {
+  position: relative;
+  color: #f0f;
+  text-shadow: 2px 0 #0ff, -2px 0 #f0f;
+  animation: glitch-skew 2s infinite linear alternate-reverse;
+}
+
+.glitch-text-fuchsia::before,
+.glitch-text-fuchsia::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #020202;
+}
+
+.glitch-text-fuchsia::before {
+  left: 2px;
+  text-shadow: -2px 0 #0ff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text-fuchsia::after {
+  left: -2px;
+  text-shadow: -2px 0 #f0f;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
